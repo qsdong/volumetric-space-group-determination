@@ -1,0 +1,12 @@
+# MATLAB
+*.asv
+
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+
+data/*
