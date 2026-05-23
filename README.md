@@ -153,10 +153,10 @@ corresponding to Figure 6 in the paper:
 
 | File | Space Group |
 |---|---|
-| `ph01_229.bin` | No. 229 $Im\bar{3}m$ (BCC) |
-| `ph02_225.bin` | No. 225 $Fm\bar{3}m$ (FCC) |
-| `ph03_230.bin` | No. 230 $Ia\bar{3}d$ (Double Gyroid) |
-| `ph04_191.bin` | No. 191 $P6/mmm$ (Hexagonally Packed Cylinders) |
+| `ph01_229.bin` | No. 229 $Im\bar{3}m$ |
+| `ph02_225.bin` | No. 225 $Fm\bar{3}m$ |
+| `ph03_230.bin` | No. 230 $Ia\bar{3}d$ |
+| `ph04_191.bin` | No. 191 $P6/mmm$ |
 | `ph05_208.bin` | No. 208 $P4_232$ |
 | `ph06_215.bin` | No. 215 $P\bar{4}3m$ |
 | `ph07_218.bin` | No. 218 $P\bar{4}3n$ |
