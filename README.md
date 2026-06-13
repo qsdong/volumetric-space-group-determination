@@ -4,7 +4,7 @@ A MATLAB implementation of automatic space group determination for periodic volu
 
 ## Overview
 
-This toolbox determines the space group (or plane group in 2D) of a periodic structure given as a scalar field sampled on a regular grid — the type of output commonly produced by theoretical calculations such as self-consistent field theory (SCFT). Unlike conventional methods that accept discrete atomic coordinates or diffraction data as input, this method works directly on continuous density fields.
+This toolbox determines the space group (or plane group in 2D) of a periodic structure given as a scalar field sampled on a regular grid — the type of output commonly produced by theoretical calculations such as self-consistent field theory (SCFT). Unlike conventional methods that accept discrete atomic coordinates or diffraction data as input, this method works directly on periodic volumetric data.
 
 The determination follows a three-step workflow:
 
@@ -23,15 +23,15 @@ The method supports all 230 three-dimensional space groups and all 17 two-dimens
 ```
 .
 ├── code/
-│   ├── +sgd/                          # Core SGD algorithms
+│   ├── +sgd/                              # Core SGD algorithms
 │   │   ├── CheckSymmetryOperation.m       # Real-space symmetry verification (3D)
 │   │   ├── CheckSymmetryOperation_2d.m    # Real-space symmetry verification (2D)
 │   │   ├── CompareField.m                 # Grid-point field comparison (3D)
 │   │   ├── CompareField_2d.m              # Grid-point field comparison (2D)
 │   │   ├── CompareFieldInterp.m           # Interpolated field comparison (3D)
 │   │   ├── CompareFieldInterp_2d.m        # Interpolated field comparison (2D)
-│   │   ├── hkl2idx.m / hkl2idx_2d.m      # Miller index to array index
-│   │   ├── Position2Idx.m / Position2Idx_2d.m  # Fractional position to grid index
+│   │   ├── hkl2idx.m / hkl2idx_2d.m       # Miller index to array index
+│   │   ├── Position2Idx.m / Position2Idx_2d.m        # Fractional position to grid index
 │   │   ├── TransformMatrix.m / TransformMatrix_2d.m  # Apply symmetry operation to grid
 │   │   ├── +Offset/
 │   │   │   ├── OffsetMatrixFFT.m          # Subpixel field shift via FFT (3D)
@@ -46,8 +46,8 @@ The method supports all 230 three-dimensional space groups and all 17 two-dimens
 │   │       ├── getSymOpsRt2d_hkl1024flatten.m # Load 2D symmetry operation table
 │   │       ├── SymOperationsRTQ_hkl128flatten.mat    # Precomputed 3D table (space groups 1–230)
 │   │       └── SymOperationsRTQ2d_hkl1024flatten.mat # Precomputed 2D table (plane groups 1–17)
-│   └── +sgdTools/                     # Utility functions
-│       ├── CutHex.m / CutHex_2d.m        # Convert hexagonal 90° cell to 120° cell
+│   └── +sgdTools/                         # Utility functions
+│       ├── CutHex.m / CutHex_2d.m         # Convert hexagonal 90° cell to 120° cell
 │       ├── GenHexGrid.m                   # Generate hexagonal grid
 │       ├── GuessCrystalSystem.m           # Infer crystal system from unit cell geometry
 │       ├── Hex2Cartesian.m                # Convert hexagonal to Cartesian coordinates
@@ -58,8 +58,8 @@ The method supports all 230 three-dimensional space groups and all 17 two-dimens
 │       │   ├── ReadTextAny.m              # Read text density file
 │       │   └── UiReadFile.m               # Interactive file reader with path memory
 │       └── +Visualization/
-│           ├── DrawImageAny.m / DrawImageAnyHex.m   # 2D density field visualization
-│           ├── DrawIsoCap.m / DrawIsoCapHex.m        # Isosurface cap rendering
+│           ├── DrawImageAny.m / DrawImageAnyHex.m     # 2D density field visualization
+│           ├── DrawIsoCap.m / DrawIsoCapHex.m         # Isosurface cap rendering
 │           ├── PlotIsosurface.m / PlotIsosurfaceHex.m # 3D isosurface rendering
 │           ├── SetBox.m / SetBoxHex.m                 # Set box aspect ratio
 │           └── SetLight.m                             # Lighting setup
@@ -183,7 +183,13 @@ corresponding to Figure 6 in the paper:
 
 ## License
 
-See [LICENSE](LICENSE).
+This software is dual-licensed:
+
+- GNU AGPL-3.0 (see [LICENSE](LICENSE)) — for open-source / network-service use
+- Commercial License — available from the author: qsdong@github
+
+If you want to use this software in a closed-source commercial product,
+please contact the author for a commercial license.
 
 ## Citation
 
