@@ -1,6 +1,6 @@
 # Volumetric Space Group Determination
 
-A MATLAB implementation of automatic space group determination for periodic volumetric data.
+A MATLAB implementation of automated space group determination for periodic volumetric data.
 
 ## Overview
 
@@ -53,6 +53,11 @@ The method supports all 230 three-dimensional space groups and all 17 two-dimens
 │       ├── Hex2Cartesian.m                # Convert hexagonal to Cartesian coordinates
 │       ├── InterpStruct.m                 # Interpolate density field to a new grid
 │       ├── PermuteStruct.m / PermuteStruct_2d.m  # Permute/reflect lattice axes
+│       ├── +CheckUnitCell/                 # Diagnose unit-cell periodicity and orientation
+│       │   ├── CheckPeriods.m             # Detect repeated periods along each axis
+│       │   ├── CheckPeriodsNxyz.m         # Detect directions with no density variation
+│       │   ├── CheckRotation45.m          # Detect 45°-rotated square cross-sections
+│       │   └── CheckRotation45_2D.m       # etect 45°-rotated square cross-sections, for 2D data
 │       ├── +ReadFile/
 │       │   ├── ReadBinAny.m               # Read binary density file
 │       │   ├── ReadTextAny.m              # Read text density file
@@ -99,6 +104,9 @@ The toolbox reads density fields from binary (`.bin`) or text (`.txt`) files via
 |---|---|
 | `cont` | Cell array of density fields. `cont{i,1}` is the $i$-th density as an `Nx×Ny×Nz` (3D) or `Nx×Ny` (2D) double array. |
 | `Nx`, `Ny`, `Nz` | Number of grid points along each lattice direction. |
+| `Nxyz` | Grid dimensions `[Nx, Ny, Nz]` (or the active dimensions for lower-dimensional data). |
+| `Lx`, `Ly`, `Lz` | Physical lengths of the unit cell along the lattice directions. |
+| `Lxyz` | Unit-cell lengths `[Lx, Ly, Lz]`. |
 | `numDensity` | Number of density components. |
 | `Dim` | Dimensionality: `2` or `3`. |
 | `errThreshold` | Tolerance $\tau$ for real-space symmetry acceptance (default `1e-2`). |
