@@ -203,6 +203,4 @@ please contact the author for a commercial license.
 
 If you use this code in your research, please cite:
 
-```text
-TBD
-```
+> [1] Dong, Q. S.; Song, Q. L.; You, X. T.; Li, W. H. Automated space group determination for periodic volumetric data. [J. Chem. Theory Comput. 2026, 22, 9711–9723](https://doi.org/10.1021/acs.jctc.6c01542)
