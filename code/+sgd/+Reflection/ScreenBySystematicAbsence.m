@@ -10,9 +10,16 @@ if Nx<31 || Ny <31 ||Nz <31
     error("check rho size!")
 end
 
-[hidx,kidx,lidx] = hkl_space(31,31,31);
+% [hidx,kidx,lidx] = hkl_space(31,31,31);
 % irho = fftn(rho);
 % irho(1,1,1) = 0;
+
+
+h = [0:15, -15:-1];
+
+hidx = mod(-h, Nx) + 1;
+kidx = mod(-h, Ny) + 1;
+lidx = mod(-h, Nz) + 1;
 
 irho_part = irho(hidx,kidx,lidx);
 
@@ -52,20 +59,20 @@ for irow = 1:numRows
 
 end
 
-    % sub function
-    function [hidx,kidx,lidx] = hkl_space(Nx,Ny,Nz)
-        % frequency indices for each dimension (integer harmonics)
-        hx = 0:Nx-1;
-        hx(hx > Nx/2) = hx(hx > Nx/2) - Nx;
-        ky = 0:Ny-1;
-        ky(ky > Ny/2) = ky(ky > Ny/2) - Ny;
-        lz = 0:Nz-1;
-        lz(lz > Nz/2) = lz(lz > Nz/2) - Nz;
-
-        hidx = mod(-hx,Nx) +1;
-        kidx = mod(-ky,Ny) +1;
-        lidx = mod(-lz,Nz) +1;
-    end
+    % % sub function
+    % function [hidx,kidx,lidx] = hkl_space(Nx,Ny,Nz)
+    %     % frequency indices for each dimension (integer harmonics)
+    %     hx = 0:Nx-1;
+    %     hx(hx > Nx/2) = hx(hx > Nx/2) - Nx;
+    %     ky = 0:Ny-1;
+    %     ky(ky > Ny/2) = ky(ky > Ny/2) - Ny;
+    %     lz = 0:Nz-1;
+    %     lz(lz > Nz/2) = lz(lz > Nz/2) - Nz;
+    % 
+    %     hidx = mod(-hx,Nx) +1;
+    %     kidx = mod(-ky,Ny) +1;
+    %     lidx = mod(-lz,Nz) +1;
+    % end
 
 end
 

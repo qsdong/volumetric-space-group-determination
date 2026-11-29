@@ -10,9 +10,14 @@ if Nx<31 || Ny <31
     error("check rho size!")
 end
 
-[hidx,kidx] = hkl_space_2d(31,31);
+% [hidx,kidx] = hkl_space_2d(31,31);
 % irho = fftn(rho);
 % irho(1,1,1) = 0;
+
+h = [0:15, -15:-1];
+
+hidx = mod(-h, Nx) + 1;
+kidx = mod(-h, Ny) + 1;
 
 irho_part = irho(hidx,kidx);
 
@@ -52,18 +57,18 @@ for irow = 1:numRows
 
 end
 
-    % sub function
-    function [hidx,kidx] = hkl_space_2d(Nx,Ny)
-        % frequency indices for each dimension (integer harmonics)
-        hx = 0:Nx-1;
-        hx(hx > Nx/2) = hx(hx > Nx/2) - Nx;
-        ky = 0:Ny-1;
-        ky(ky > Ny/2) = ky(ky > Ny/2) - Ny;
-
-
-        hidx = mod(-hx,Nx) +1;
-        kidx = mod(-ky,Ny) +1;
-    end
+    % % sub function
+    % function [hidx,kidx] = hkl_space_2d(Nx,Ny)
+    %     % frequency indices for each dimension (integer harmonics)
+    %     hx = 0:Nx-1;
+    %     hx(hx > Nx/2) = hx(hx > Nx/2) - Nx;
+    %     ky = 0:Ny-1;
+    %     ky(ky > Ny/2) = ky(ky > Ny/2) - Ny;
+    % 
+    % 
+    %     hidx = mod(-hx,Nx) +1;
+    %     kidx = mod(-ky,Ny) +1;
+    % end
 
 end
 
